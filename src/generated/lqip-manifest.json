@@ -434,6 +434,11 @@
     "height": 689,
     "width": 1450
   },
+  "https://ytpmpkgcjlcdidphswzv.supabase.co/storage/v1/object/public/banner/proper-lazy-load-2-52cfdd69.webp": {
+    "base64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAGCAYAAAD68A/GAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAzklEQVQImWNobWv/P33WzP8+AX7/QyMj/rt5ev73Cwr47+3r819UTOw/AwMDBOfmF/6/cf8uWFJWVva/lrb2f3VNDTBtaGz0X1tP97+Tg8N/BnV19f/TZk6Hm6akrPxfVVUVrBhEK6uo/Dc1MfnPICkp+X/x4gX/l69d9T89JxNscnxy0n//oKD/Ti7OYGzjYPefgY+P7/+UKZP+N7a2gN2ZlZf7v6i8FKwJ5E6QQpBNDCCHOjg4/H/59e3/xatW/BcSFga7FYZlZGXAzgEA5gJwT+qcF0gAAAAASUVORK5CYII=",
+    "height": 450,
+    "width": 800
+  },
   "https://ytpmpkgcjlcdidphswzv.supabase.co/storage/v1/object/public/banner/react-hoc-execution-order-174e3421.webp": {
     "base64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAFCAIAAADzBuo/AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAdElEQVQImWPw8/PLyskNCgkVFRNHRiaW1oamlgwONrZ1ZVU2NrYKKmoMmMDC1Ky0oNDeyvr/l58N5ZVOTi621raKCkrSMrJQFUJCQgwMDDZW1mKioif2Hnh2615KbNzutVuigkKwmMfFxcXJxm5jZW2gqwcATWAd8pjT/DwAAAAASUVORK5CYII=",
     "height": 518,
@@ -503,6 +508,11 @@
     "base64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAGCAIAAAB1kpiRAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAmElEQVQImWNgZmaWZmHmZWNRleZkEgYhFQluDg4OcXFxZmZmBmZmZj4+Pg4ODkFBQR4w4OLiYmZmhpAgaXZGZmkOdmYYkFJVz2qcGhySCZUWZGFx4uSHS7u5uf3/93/Ltm0gaT4+PjExMRkZGX5xKQ4eXoj0+2/ftu3YDpLm4eEREQJZyQ92CzMzs6m1zezDhyv7JzAzMwMABJMYqzklrn8AAAAASUVORK5CYII=",
     "height": 410,
     "width": 697
+  },
+  "https://ytpmpkgcjlcdidphswzv.supabase.co/storage/v1/object/public/banner/screenshot-2026-11-20-162543-12c9371d.webp": {
+    "base64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAFCAIAAADzBuo/AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAZElEQVQImWNw9PBbuWXN7K3rIlIT/QL89EyM9ExNuLi4GCCAi4urs6ff2dUlLjFBQ0MDKgoHXFxcX37/uXT1yvxFS728vfUNDdClp8+efenqlczsLHStDAwMXkFhVg5uWCTAAADVDByH0PpBaAAAAABJRU5ErkJggg==",
+    "height": 318,
+    "width": 603
   },
   "https://ytpmpkgcjlcdidphswzv.supabase.co/storage/v1/object/public/banner/serp-illustration.webp": {
     "base64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAFCAYAAAB8ZH1oAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAhklEQVQImWOIb5z8D4QtEsv+MSg7/WMQM4Vj/ZhisFx84+S/DPGNk/+DcP3MVf8zK3r/L9ty7P/8jUfBdH7HLLAcSDFc4Yz1u/9nZef///Tl2//P336DFU5ZtQ1T4cJth/4vX7UOrPDn7///f///D9aMrBDkhv95fXP/101fioIzO2bAFQIAjpmDKhFo+WsAAAAASUVORK5CYII=",

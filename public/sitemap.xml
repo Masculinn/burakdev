@@ -1,17 +1,29 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://burakdev.com</loc>
-    <lastmod>2026-10-19T10:47:32.667Z</lastmod>
+    <lastmod>2026-12-04T21:38:12.904Z</lastmod>
     <changefreq>yearly</changefreq>
     <priority>1</priority>
   </url>
   <url>
     <loc>https://burakdev.com/blogs</loc>
-    <lastmod>2026-10-19T10:47:32.667Z</lastmod>
+    <lastmod>2026-12-04T21:38:12.904Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+  <loc>https://burakdev.com/blogs/is-your-lazy-loader-preserving-proper-ssr</loc>
+  <lastmod>2026-11-20T13:41:08.796Z</lastmod>
+  <changefreq>yearly</changefreq>
+  <priority>0.5</priority>
+</url>
+<url>
+  <loc>https://burakdev.com/blogs/live-next-js-bundle-analysis-measuring-the-impact-of-replacing-a-syntax-highlighting-library</loc>
+  <lastmod>2026-10-30T19:22:25.635Z</lastmod>
+  <changefreq>yearly</changefreq>
+  <priority>0.5</priority>
+</url>
+<url>
   <loc>https://burakdev.com/blogs/an-undecided-user-might-be-killing-your-server-all-along</loc>
   <lastmod>2026-10-12T21:06:38.698Z</lastmod>
   <changefreq>yearly</changefreq>

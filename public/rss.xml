@@ -8,8 +8,24 @@
         <language>en-us</language>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <copyright>Copyright 2026, javascript_sessions author Burak Bilen</copyright>
-        <lastBuildDate>Mon, 19 Oct 2026 10:47:32 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 04 Dec 2026 21:38:12 GMT</lastBuildDate>
           <item>
+    <title>Is Your Lazy Loader Preserving Proper SSR?</title>
+    <link>https://burakdev.com/blogs/is-your-lazy-loader-preserving-proper-ssr</link>
+    <guid isPermaLink="true">https://burakdev.com/blogs/is-your-lazy-loader-preserving-proper-ssr</guid>
+    <pubDate>Fri, 20 Nov 2026 13:41:08 GMT</pubDate>
+    <description>We DO need lazy loading for below-the-fold content because of its performance benefits, but are we implementing it correctly? Revealing significant points for the end-user, allowing them to load app content faster as well as better SE crawling.</description>
+    <content:encoded><![CDATA[<p>We DO need lazy loading for below-the-fold content because of its performance benefits, but are we implementing it correctly? Revealing significant points for the end-user, allowing them to load app content faster as well as better SE crawling.</p><div style="margin-top: 50px; font-style: italic;"><strong><a href="https://burakdev.com/blogs/is-your-lazy-loader-preserving-proper-ssr">Keep reading</a>.</strong></div>]]></content:encoded>
+</item>
+<item>
+    <title>Live Next.js Bundle Analysis: Measuring the Impact of Replacing a Syntax Highlighting Library</title>
+    <link>https://burakdev.com/blogs/live-next-js-bundle-analysis-measuring-the-impact-of-replacing-a-syntax-highlighting-library</link>
+    <guid isPermaLink="true">https://burakdev.com/blogs/live-next-js-bundle-analysis-measuring-the-impact-of-replacing-a-syntax-highlighting-library</guid>
+    <pubDate>Fri, 30 Oct 2026 19:22:25 GMT</pubDate>
+    <description>A live, data-driven analysis of how replacing a library affects a Next.js production bundle, tracking the difference in bundle size.</description>
+    <content:encoded><![CDATA[<p>A live, data-driven analysis of how replacing a library affects a Next.js production bundle, tracking the difference in bundle size.</p><div style="margin-top: 50px; font-style: italic;"><strong><a href="https://burakdev.com/blogs/live-next-js-bundle-analysis-measuring-the-impact-of-replacing-a-syntax-highlighting-library">Keep reading</a>.</strong></div>]]></content:encoded>
+</item>
+<item>
     <title>An Undecided User Might Be Killing Your Server All Along</title>
     <link>https://burakdev.com/blogs/an-undecided-user-might-be-killing-your-server-all-along</link>
     <guid isPermaLink="true">https://burakdev.com/blogs/an-undecided-user-might-be-killing-your-server-all-along</guid>
