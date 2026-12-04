@@ -32,24 +32,6 @@ export const getBlogIndexMotion = createMotionGetter({
         "absolute top-0 left-0 size-36 bg-linear-to-br from-transparent dark:via-white/30 via-black/30 to-black/0 dark:to-white/0 blur-2xl -z-20",
     },
   },
-  blogCards: {
-    type: "MotionChain",
-    props: {
-      animation: {
-        mode: {
-          initial: { opacity: 0.94, transform: "translateY(8px)" },
-          animate: { opacity: 1, transform: "none" },
-        },
-        duration: 0.18,
-        easing: [0.23, 1, 0.32, 1],
-      },
-      config: { duration: 0 },
-      controller: {
-        configView: { amount: "some", once: true },
-      },
-      className: "motion-reduce:opacity-100! motion-reduce:transform-none!",
-    },
-  },
   subscribeBlur: {
     type: "MotionContainer",
     props: {

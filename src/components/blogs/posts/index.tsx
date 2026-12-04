@@ -1,9 +1,9 @@
-﻿import { getBlogIndexMotion } from "@/constants/blog-index-motion.config";
-import CONTEXT from "@/constants/blog.config";
+﻿import CONTEXT from "@/constants/blog.config";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { useBlogSearch, useBlogSort, useBlogTags } from "@/hooks/use-posts";
 import type { BlogPostSortProps, BlogPostSummary } from "@/interfaces";
 import { useDebounce } from "@uidotdev/usehooks";
-import { MotionChain } from "motion-provider";
+import { MotionContainer } from "motion-provider";
 import { BlogCard } from "./card";
 import NotFound from "./not-found";
 
@@ -83,6 +83,8 @@ function getRecentPostIds(posts: BlogPostSummary[], days = 3): Set<number> {
 }
 
 function BlogPosts({ posts }: { posts: BlogPostSummary[] }) {
+  const isMobile = useIsMobile();
+
   const { selectedTags } = useBlogTags();
   const { search } = useBlogSearch();
   const { sort } = useBlogSort();
@@ -94,21 +96,39 @@ function BlogPosts({ posts }: { posts: BlogPostSummary[] }) {
     debouncedSearch,
     sort,
   );
+
   const recentIds = getRecentPostIds(filteredPosts);
   if (!filteredPosts.length) return <NotFound />;
 
   return (
     <section className="w-full h-auto grid md:grid-cols-2 grid-cols-1 md:my-4 my-2 gap-4 relative ">
-      <MotionChain {...getBlogIndexMotion("blogCards")}>
-        {filteredPosts.map((post, idx) => (
+      {filteredPosts.map((post, idx) => (
+        <MotionContainer
+          key={post.id}
+          animation={{
+            mode: isMobile
+              ? [idx % 2 === 0 ? "fadeRight" : "fadeLeft"]
+              : "fadeUp",
+            duration: 0.66,
+            transition: "gentle",
+            delay: isMobile ? 0 : idx % 2 === 0 ? 0.22 : 0,
+          }}
+          controller={{
+            configView: {
+              once: false,
+              amount: 0.12,
+            },
+          }}
+          className="relative motion-reduce:opacity-100! motion-reduce:transform-none!"
+        >
           <BlogCard
             key={post.id}
             isRecent={recentIds.has(post.id)}
             index={idx}
             {...post}
           />
-        ))}
-      </MotionChain>
+        </MotionContainer>
+      ))}
     </section>
   );
 }
