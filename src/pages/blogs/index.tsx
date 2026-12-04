@@ -2,7 +2,7 @@
 import BlogFilter from "@/components/blogs/filter";
 import BlogPosts from "@/components/blogs/posts";
 import initialBlogContext from "@/constants/blog.config";
-import type { BlogType, Tag } from "@/interfaces";
+import type { BlogPostSummary, Tag } from "@/interfaces";
 import { isProd } from "@/lib/env";
 import BlogPostProvider from "@/providers/blog-post-provider";
 import clientService from "@/utils/db";
@@ -10,19 +10,24 @@ import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import Head from "next/head";
 
 interface PageProps {
-  posts: BlogType[];
+  posts: BlogPostSummary[];
   tags: Tag[];
 }
 
 const fallback = {
-  props: { posts: [], tags: initialBlogContext.tags } as PageProps,
-};
+  props: { posts: [], tags: initialBlogContext.tags },
+} satisfies { props: PageProps };
 
 export const getStaticProps = (async () => {
   try {
     const { data, error } = (await clientService()
       .from("blog_posts")
-      .select("*")) as { data: BlogType[] | null; error: unknown };
+      .select(
+        "id, title, tags, description, banner_image, published_at, level",
+      )) as {
+      data: BlogPostSummary[] | null;
+      error: unknown;
+    };
 
     if (error) throw error;
     if (data && data.length > 0) {

@@ -2,7 +2,7 @@ import Cover from "@/components/blogs/cover";
 import { MDXComponents } from "@/components/blogs/mdx-components";
 import Meta from "@/components/blogs/meta";
 import PostComments from "@/components/post-comments";
-import type { BlogType } from "@/interfaces";
+import type { BlogPostSummary, BlogType } from "@/interfaces";
 import { convertToSlug } from "@/utils/convertToSlug";
 import clientService from "@/utils/db";
 import type {
@@ -19,14 +19,13 @@ import remarkGfm from "remark-gfm";
 import remarkAttrsBrackets from "../../../scripts/custom-remark-plugins/remark-attrs";
 import remarkUnwrapImageParagraphs from "../../../scripts/custom-remark-plugins/remark-unwrap-image-paragraphs";
 
-type MetaProps = Omit<BlogType, "content">;
 type Scope = Record<string, unknown>;
 
 interface GetStaticProps
   extends NextGetStaticProps<{
-    meta: MetaProps;
+    meta: BlogPostSummary;
     mdxSource: SerializeResult<Record<string, unknown>, Scope>;
-    blogs: BlogType[];
+    recommendations: BlogPostSummary[];
     readingTime: number;
   }> {}
 
@@ -72,11 +71,16 @@ export const getStaticProps = (async ({ params }) => {
     },
   });
 
+  const recommendations = data
+    .filter(({ id }) => id !== meta.id)
+    .slice(0, 3)
+    .map(({ content: _, ...blog }) => blog);
+
   return {
     props: {
       meta,
       mdxSource,
-      blogs: data,
+      recommendations,
       readingTime,
     },
   };
@@ -110,7 +114,7 @@ export const getStaticPaths = (async () => {
 export default function Page({
   meta,
   mdxSource,
-  blogs,
+  recommendations,
   readingTime,
 }: InferGetStaticPropsType<typeof getStaticProps>) {
   if ("error" in mdxSource) {
@@ -131,7 +135,7 @@ export default function Page({
       </article>
       <Socials className="mt-12 md:px-8" />
       <PostComments />
-      <Recommendation currentBlogID={meta.id} blogs={blogs} />
+      <Recommendation posts={recommendations} />
     </>
   );
 }

@@ -22,7 +22,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
       <SidebarContent>
         <NavGroup items={platformData} name="Platform" />
-        <NavGroup items={articlesData} name="Latest Articles" />
+        <NavGroup
+          items={articlesData}
+          name="Latest Articles"
+          linkProps={{ prefetch: false }}
+        />
         <NavGroup
           items={socials}
           name="Socials"

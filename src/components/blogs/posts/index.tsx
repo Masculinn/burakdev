@@ -1,7 +1,7 @@
 ﻿import { getBlogIndexMotion } from "@/constants/blog-index-motion.config";
 import CONTEXT from "@/constants/blog.config";
 import { useBlogSearch, useBlogSort, useBlogTags } from "@/hooks/use-posts";
-import type { BlogPostSortProps, BlogType } from "@/interfaces";
+import type { BlogPostSortProps, BlogPostSummary } from "@/interfaces";
 import { useDebounce } from "@uidotdev/usehooks";
 import { MotionChain } from "motion-provider";
 import { BlogCard } from "./card";
@@ -22,11 +22,11 @@ function isRecent(date: string, days: number = 3): boolean {
 }
 
 function getFilteredAndSortedPosts(
-  posts: BlogType[],
+  posts: BlogPostSummary[],
   selectedTags: string[],
   search: string,
   sort: BlogPostSortProps,
-): BlogType[] {
+): BlogPostSummary[] {
   const isDefaultFilter = areSameSet(selectedTags, defaultTags);
 
   let result = isDefaultFilter
@@ -72,7 +72,7 @@ function getFilteredAndSortedPosts(
   return sorted;
 }
 
-function getRecentPostIds(posts: BlogType[], days = 3): Set<number> {
+function getRecentPostIds(posts: BlogPostSummary[], days = 3): Set<number> {
   const ids = new Set<number>();
   for (const p of posts) {
     try {
@@ -82,7 +82,7 @@ function getRecentPostIds(posts: BlogType[], days = 3): Set<number> {
   return ids;
 }
 
-function BlogPosts({ posts }: { posts: BlogType[] }) {
+function BlogPosts({ posts }: { posts: BlogPostSummary[] }) {
   const { selectedTags } = useBlogTags();
   const { search } = useBlogSearch();
   const { sort } = useBlogSort();

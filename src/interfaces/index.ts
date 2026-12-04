@@ -27,6 +27,8 @@ export interface BlogType {
   level: number;
 }
 
+export type BlogPostSummary = Omit<BlogType, "content">;
+
 export interface SlugType {
   url: string;
   title: string;

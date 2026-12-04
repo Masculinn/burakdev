@@ -8,11 +8,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import type { BlogType } from "@/interfaces";
+import type { BlogPostSummary } from "@/interfaces";
 import { convertToSlug } from "@/utils/convertToSlug";
 import { PostDifficulty } from "../post-difficulty";
 
-type Props = Omit<BlogType, "content"> & {
+type Props = BlogPostSummary & {
   isRecent?: boolean;
   index?: number;
 };
@@ -38,7 +38,7 @@ export function BlogCard({
   const slug = `/blogs/${convertToSlug(title)}`;
 
   return (
-    <TransitionLink href={slug} className="relative block">
+    <TransitionLink href={slug} prefetch={false} className="relative block">
       <Card
         className="overflow-hidden relative md:max-h-100 h-auto py-0 bg-bg group cursor-pointer border-0 border-none"
         style={{
@@ -59,8 +59,7 @@ export function BlogCard({
           <LqipImage
             fill
             loading={isEager ? "eager" : "lazy"}
-            fetchPriority="auto"
-            priority={isEager}
+            fetchPriority={index === 0 ? "high" : undefined}
             src={banner_image}
             alt={title}
             className="object-cover inset-0 z-0 object-center absolute top-0 left-0 size-full"
