@@ -12,11 +12,14 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { primaryFont, secondaryFont } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
 import Head from "next/head";
+import type { Ref } from "react";
 
 export default function AppProvider({
   children,
+  contentRef,
 }: {
   children: React.ReactNode;
+  contentRef: Ref<HTMLDivElement>;
 }) {
   return (
     <>
@@ -54,7 +57,10 @@ export default function AppProvider({
                 <ThemeSwitch className="absolute right-8" />
               </div>
             </AppNav>
-            <div className="w-full lg:max-w-4xl max-w-[20.8rem] mx-auto h-full py-12 relative z-0">
+            <div
+              ref={contentRef}
+              className="w-full lg:max-w-4xl max-w-[20.8rem] mx-auto h-full py-12 relative z-0"
+            >
               {children}
             </div>
             <footer className="absolute bottom-4 w-full z-50">

@@ -1,13 +1,13 @@
-﻿import { useIsMobile } from "@/hooks/use-mobile";
-import { iconsMap } from "@/lib/getIcon";
+﻿import { TransitionLink } from "@/components/transition-link";
 import { getHomeMotion } from "@/constants/home-motion.config";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { iconsMap } from "@/lib/getIcon";
 import { cn } from "@/lib/utils";
 import { MotionContainer } from "motion-provider";
 import { ArrowUpRightIcon, LibraryBigIcon } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 import Marquee from "./marquee";
-import { Button } from "./ui/button";
+import { buttonVariants } from "./ui/button";
 import {
   Item,
   ItemActions,
@@ -58,17 +58,19 @@ export default function Cta({ className }: { className?: string }) {
           </ItemDescription>
         </ItemContent>
         <ItemActions className="md:w-auto w-full z-50">
-          <Button
-            variant="outline"
-            size="sm"
-            render={<Link href="/blogs" className="relative" />}
-            className="md:w-auto w-full"
+          <TransitionLink
+            href="/blogs"
+            className={buttonVariants({
+              variant: "outline",
+              size: "sm",
+              className: "relative md:w-auto w-full",
+            })}
             onMouseEnter={handleTrigger}
             onMouseLeave={handleReset}
           >
             Start reading
             <ArrowUpRightIcon />
-          </Button>
+          </TransitionLink>
         </ItemActions>
       </Item>
       {!isMobile && <VerticalMarquee />}

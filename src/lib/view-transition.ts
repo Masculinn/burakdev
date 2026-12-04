@@ -1,28 +1,46 @@
-﻿// lib/view-transition.ts
-type NavigateFn = () => Promise<boolean> | Promise<void>;
-type PrefetchFn = () => Promise<void>;
+type Navigate = () => Promise<boolean>;
 
-/**
- * Ceiling on how long we'll wait for `prefetch` before giving up on the
- * transition. The View Transitions spec freezes the renderer for the
- * full duration of the update callback, so anything network-bound has
- * to resolve *before* startViewTransition is called, not inside it.
- * If it can't happen this fast, a plain nav beats a frozen page.
- */
-const TRANSITION_READY_BUDGET_MS = 200;
+const PREFETCH_BUDGET_MS = 200;
+const SNAPSHOT_UPDATE_BUDGET_MS = 300;
 
-function prefersReducedMotion(): boolean {
+let navigationId = 0;
+let nativeTransition:
+  | { pathname: string; transition: ViewTransition }
+  | undefined;
+
+export function cancelPendingPageTransition() {
+  navigationId++;
+}
+
+function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-let inFlight: ViewTransition | null = null;
+async function prefetchWithinBudget(prefetch: () => Promise<void>) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      prefetch().then(
+        () => true,
+        () => false,
+      ),
+      new Promise<false>((resolve) => {
+        timer = setTimeout(() => resolve(false), PREFETCH_BUDGET_MS);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 export async function navigateWithTransition(
-  prefetch: PrefetchFn,
-  navigate: NavigateFn,
-): Promise<void> {
+  pathname: string,
+  prefetch: () => Promise<void>,
+  navigate: Navigate,
+) {
+  const request = ++navigationId;
   if (
-    typeof document === "undefined" ||
+    process.env.NODE_ENV === "development" ||
     !document.startViewTransition ||
     prefersReducedMotion()
   ) {
@@ -30,31 +48,66 @@ export async function navigateWithTransition(
     return;
   }
 
-  let readyInTime = true;
-  await Promise.race([
-    prefetch().catch(() => undefined),
-    new Promise<void>((resolve) => {
-      setTimeout(() => {
-        readyInTime = false;
-        resolve();
-      }, TRANSITION_READY_BUDGET_MS);
-    }),
-  ]);
-
-  if (!readyInTime) {
-    // Data isn't cached yet — take the hit as a normal, un-animated nav
-    // instead of freezing the page for up to ~4s waiting on the network.
+  const ready = await prefetchWithinBudget(prefetch);
+  if (request !== navigationId) return;
+  if (!ready || prefersReducedMotion()) {
     await navigate();
     return;
   }
 
-  // A second navigation mid-transition should win outright, not fight
-  // the first one for the DOM.
-  inFlight?.skipTransition();
+  nativeTransition?.transition.skipTransition();
+  let transition: ViewTransition;
+  try {
+    transition = document.startViewTransition(async () => {
+      if (request !== navigationId) return;
+      // Prefetch is advisory. Unfreeze the page if the router still has work to do.
+      const timer = setTimeout(
+        () => transition.skipTransition(),
+        SNAPSHOT_UPDATE_BUDGET_MS,
+      );
+      try {
+        await navigate();
+      } finally {
+        clearTimeout(timer);
+      }
+    });
+  } catch {
+    await navigate();
+    return;
+  }
+  const current = { pathname, transition };
+  nativeTransition = current;
 
-  const transition = document.startViewTransition(() => navigate());
-  inFlight = transition;
-  transition.finished.finally(() => {
-    if (inFlight === transition) inFlight = null;
-  });
+  const clearTransition = () => {
+    if (nativeTransition === current) nativeTransition = undefined;
+  };
+  void transition.ready.catch(() => undefined);
+  void transition.updateCallbackDone.catch(() => undefined);
+  void transition.finished.then(clearTransition, clearTransition);
+}
+
+export function fadePageIfNeeded(
+  element: HTMLElement,
+  pathname: string,
+  signal: AbortSignal,
+) {
+  const fade = () => {
+    if (signal.aborted || prefersReducedMotion()) return;
+    const animation = element.animate?.([{ opacity: 0.6 }, { opacity: 1 }], {
+      id: "page-route-fade-in",
+      duration: 220,
+      easing: "ease-out",
+    });
+    if (animation) {
+      signal.addEventListener("abort", () => animation.cancel(), {
+        once: true,
+      });
+    }
+  };
+
+  if (nativeTransition?.pathname === pathname) {
+    void nativeTransition.transition.ready.catch(fade);
+  } else {
+    fade();
+  }
 }

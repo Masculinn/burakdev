@@ -2,17 +2,21 @@ import "@/styles/globals.css";
 
 import Cookie from "@/cookie";
 import type { ThemeType } from "@/interfaces";
-import { navigateWithTransition } from "@/lib/view-transition";
+import {
+  cancelPendingPageTransition,
+  fadePageIfNeeded,
+} from "@/lib/view-transition";
 import AppProvider from "@/providers/app-provider";
 import type { AppProps } from "next/app";
 import { useRouter } from "next/router";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 const isThemeType = (value: string): value is ThemeType =>
   value === "light" || value === "dark";
 
 export default function MyApp({ Component, pageProps }: AppProps) {
   const router = useRouter();
+  const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function handleStorage(event: StorageEvent) {
@@ -26,21 +30,31 @@ export default function MyApp({ Component, pageProps }: AppProps) {
   }, []);
 
   useEffect(() => {
-    router.beforePopState(({ url, as, options }) => {
-      void navigateWithTransition(
-        () => router.prefetch(url, as),
-        () => router.replace(url, as, options),
-      );
-      return false;
-    });
+    let pathname = window.location.pathname;
+    let fade: AbortController | undefined;
+    const handleComplete = (url: string) => {
+      const nextPath = new URL(url, window.location.href).pathname;
+      if (nextPath === pathname) return;
+      pathname = nextPath;
+      fade?.abort();
+      fade = new AbortController();
+      if (contentRef.current) {
+        fadePageIfNeeded(contentRef.current, pathname, fade.signal);
+      }
+    };
+
+    router.events.on("routeChangeStart", cancelPendingPageTransition);
+    router.events.on("routeChangeComplete", handleComplete);
 
     return () => {
-      router.beforePopState(() => true);
+      fade?.abort();
+      router.events.off("routeChangeStart", cancelPendingPageTransition);
+      router.events.off("routeChangeComplete", handleComplete);
     };
-  }, [router]);
+  }, [router.events]);
 
   return (
-    <AppProvider>
+    <AppProvider contentRef={contentRef}>
       <Component {...pageProps} />
       <Cookie />
     </AppProvider>

@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+﻿import { TransitionLink } from "@/components/transition-link";
 import { getBlogPostMotion } from "@/constants/blog-post-motion.config";
 import { usePrefersReducedMotion } from "@/hooks/use-reduced-motion";
 import type { BlogPostSummary } from "@/interfaces";
@@ -37,7 +37,7 @@ function PromoCard() {
   return (
     <Card className="md:max-h-100 shrink-0 md:h-auto h-60 py-0 bg-bg md:w-96 w-full items-center justify-center flex relative overflow-hidden md:mt-0 mt-8">
       <div className="size-full bg-linear-to-b from-background to-background/50 items-center justify-center flex flex-col text-center ">
-        <Link
+        <TransitionLink
           href="/blogs"
           aria-label="View all posts"
           className={buttonVariants({
@@ -47,7 +47,7 @@ function PromoCard() {
           })}
         >
           <span>View All Posts</span> <ArrowUpRightIcon />
-        </Link>
+        </TransitionLink>
       </div>
     </Card>
   );
