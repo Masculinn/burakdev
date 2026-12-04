@@ -1,5 +1,5 @@
-﻿import { getAnimation } from "@/lib/motion/getAnimation";
-import { MotionText } from "@/motion/components/motion-text";
+﻿import { getBlogIndexMotion } from "@/constants/blog-index-motion.config";
+import { MotionText } from "motion-provider";
 import { Badge } from "../ui/badge";
 
 export default function Banner() {
@@ -8,7 +8,9 @@ export default function Banner() {
       <Badge variant="outline" className="mb-2">
         Articles
       </Badge>
-      <MotionText {...getAnimation("banner")}>JavaScript Sessions</MotionText>
+      <MotionText {...getBlogIndexMotion("banner")}>
+        JavaScript Sessions
+      </MotionText>
       <div className="text-muted-foreground max-w-2xl text-ellipsis leading-snug">
         <p className="pt-4 tracking-tight">
           I write occasionally about full-stack development. I like to deep dive

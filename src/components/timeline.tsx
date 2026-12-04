@@ -1,9 +1,9 @@
-﻿import timelineConfig from "@/constants/timeline.config";
+﻿import { getHomeMotion } from "@/constants/home-motion.config";
+import timelineConfig from "@/constants/timeline.config";
 import type { ProjectStatus, TimelineContentItem } from "@/interfaces";
 import getIcon from "@/lib/getIcon";
-import { getAnimation } from "@/lib/motion/getAnimation";
 import { cn } from "@/lib/utils";
-import { MotionContainer } from "@/motion/components/motion-container";
+import { MotionContainer } from "motion-provider";
 import Link from "next/link";
 import type { FC } from "react";
 import { Github } from "./icons/svg-icons";
@@ -43,7 +43,7 @@ const Timeline = ({ className }: { className?: string }) => {
   );
 };
 
-const animation = getAnimation("timelineItem");
+const animation = getHomeMotion("timelineBanner");
 
 const TimelineItem: FC<TimelineContentItem> = ({
   status,

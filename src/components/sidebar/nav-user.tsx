@@ -5,8 +5,8 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { getAnimation } from "@/lib/motion/getAnimation";
-import { MotionText } from "@/motion/components/motion-text";
+import { getAppLayoutMotion } from "@/constants/app-layout-motion.config";
+import { MotionText } from "motion-provider";
 
 export function NavUser({
   user,
@@ -32,7 +32,7 @@ export function NavUser({
           </Avatar>
           <div className="grid text-left text-sm leading-tight">
             <MotionText
-              {...getAnimation("navUserName")}
+              {...getAppLayoutMotion("navUserName")}
               controller={{
                 configView: {
                   amount: 0.5,
@@ -44,7 +44,7 @@ export function NavUser({
               {user.name}
             </MotionText>
             <MotionText
-              {...getAnimation("navUserEmail")}
+              {...getAppLayoutMotion("navUserEmail")}
               controller={{
                 trigger: state === "expanded",
               }}

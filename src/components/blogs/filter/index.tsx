@@ -1,13 +1,13 @@
 import { Button } from "@/components/ui/button";
-import { getAnimation } from "@/lib/motion/getAnimation";
-import { MotionContainer } from "@/motion/components/motion-container";
+import { getBlogIndexMotion } from "@/constants/blog-index-motion.config";
+import { MotionContainer } from "motion-provider";
 import { RssIcon } from "lucide-react";
 import Link from "next/link";
 import Search from "./search";
 import Sort from "./sort";
 import Tags from "./tags";
 
-const animation = getAnimation("blogFilter");
+const animation = getBlogIndexMotion("blogFilter");
 
 export default function BlogFilter() {
   return (

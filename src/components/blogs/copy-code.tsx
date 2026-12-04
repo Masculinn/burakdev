@@ -1,5 +1,5 @@
-﻿import { getAnimation } from "@/lib/motion/getAnimation";
-import { MotionContainer } from "@/motion/components/motion-container";
+﻿import { getBlogPostMotion } from "@/constants/blog-post-motion.config";
+import { MotionContainer } from "motion-provider";
 import { useCopyToClipboard } from "@uidotdev/usehooks";
 import type { VariantProps } from "class-variance-authority";
 import { Check, Copy } from "lucide-react";
@@ -12,7 +12,7 @@ interface CopyCodeButtonProps {
   data: string;
 }
 
-const { animation, elementType } = getAnimation("copyCode");
+const { animation, elementType } = getBlogPostMotion("copyCode");
 
 export const CopyCode: FC<CopyCodeButtonProps> = ({
   className,

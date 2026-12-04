@@ -1,20 +1,17 @@
-﻿import { useIsMobile } from "@/hooks/use-mobile";
+﻿import { getBlogPostMotion } from "@/constants/blog-post-motion.config";
+import { useIsMobile } from "@/hooks/use-mobile";
 import type { BlogType } from "@/interfaces";
 import getIcon from "@/lib/getIcon";
-import { getAnimation } from "@/lib/motion/getAnimation";
 import { cn } from "@/lib/utils";
-import { MotionContainer } from "@/motion/components/motion-container";
-import { MotionText } from "@/motion/components/motion-text";
 import { Timer } from "lucide-react";
+import { MotionContainer, MotionText, useReducedMotion } from "motion-provider";
 import {
-  type PanInfo,
-  motion as m,
-  useAnimation,
-  useMotionValue,
-  useMotionValueEvent,
-  useTransform,
-} from "motion/react";
-import { useEffect, useState } from "react";
+  type PointerEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { LqipImage } from "../lqip-image";
 import { Badge } from "../ui/badge";
 import { PostDifficulty } from "./post-difficulty";
@@ -34,6 +31,7 @@ export default function Cover({
   readingTime,
   className,
 }: CoverProps) {
+  const isMobile = useIsMobile();
   const date = new Date(published_at).toLocaleDateString("en-US", {
     day: "2-digit",
     month: "2-digit",
@@ -71,8 +69,8 @@ export default function Cover({
         clasName="z-50 text-xs top-4 left-4 absolute"
         style={{ viewTransitionName: `post-badge-${id}` }}
       />
-      <MotionContainer {...getAnimation("coverOverlay")} />
-      <DraggableCurved items={tags} spinInertia={0.98} />
+      <MotionContainer {...getBlogPostMotion("coverOverlay")} />
+      {!isMobile && tags.length > 0 && <DraggableCurved items={tags} />}
       {readingTime && (
         <Badge
           variant="outline"
@@ -86,96 +84,125 @@ export default function Cover({
   );
 }
 
-type DraggableCurvedType = {
-  rotationSpeed?: number;
-  dragFactor?: number;
-  spinInertia?: number;
-  autoSpin?: boolean;
-  items: string[];
+type DragSample = {
+  pointerId: number;
+  x: number;
+  time: number;
+  velocity: number;
 };
 
-function DraggableCurved({
-  rotationSpeed = 0.2,
-  dragFactor = 0.01,
-  spinInertia = 0.9,
-  autoSpin = true,
-  items,
-}: DraggableCurvedType) {
-  const isMobile = useIsMobile();
-  const controls = useAnimation();
-  const rotation = useMotionValue(0);
-  const [middleItem, setMiddleItem] = useState(items[0]);
+const AUTO_SPIN_SPEED = 0.012; // Degrees per millisecond.
+const DRAG_SENSITIVITY = 0.6; // Degrees per pixel.
+const INERTIA_DECAY_TIME = 160; // Milliseconds.
+
+function DraggableCurved({ items }: { items: string[] }) {
+  const reducedMotion = useReducedMotion();
+  const wheel = useRef<HTMLDivElement>(null);
+  const drag = useRef<DragSample | null>(null);
+  const rotation = useRef({ angle: 0, velocity: 0, activeIndex: 0 });
+  const [activeIndex, setActiveIndex] = useState(0);
   const angleIncrement = 360 / items.length;
 
-  useMotionValueEvent(rotation, "change", (value) => {
-    const adjustedRotation = ((value % 360) + 350) % 360;
-    const middleIndex =
-      Math.round(adjustedRotation / angleIncrement) % items.length;
-    const actualMiddleItem = items[(items.length - middleIndex) % items.length];
-    setMiddleItem(actualMiddleItem);
-  });
+  const rotateBy = useCallback(
+    (delta: number) => {
+      if (!wheel.current) return;
+      const state = rotation.current;
+      state.angle = (((state.angle + delta) % 360) + 360) % 360;
+      wheel.current.style.transform = `rotate(${state.angle}deg)`;
 
-  const onDrag = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    const currentRotation = rotation.get() + info.offset.x * dragFactor;
-    rotation.set(currentRotation);
-  };
-
-  const onDragEnd = (
-    _: MouseEvent | TouchEvent | PointerEvent,
-    info: PanInfo,
-  ) => {
-    const endRotation = rotation.get() + info.velocity.x * dragFactor;
-    controls.start({
-      rotate: endRotation * spinInertia,
-      transition: { type: "spring", mass: 0.01, stiffness: 100 },
-    });
-  };
+      const index =
+        (items.length - Math.round(state.angle / angleIncrement)) %
+        items.length;
+      if (index !== state.activeIndex) {
+        state.activeIndex = index;
+        setActiveIndex(index);
+      }
+    },
+    [angleIncrement, items.length],
+  );
 
   useEffect(() => {
-    let animationFrame: number;
+    if (reducedMotion) return;
 
-    if (autoSpin) {
-      const spin = () => {
-        const currentRotation = rotation.get();
-        rotation.set(currentRotation + rotationSpeed);
-        animationFrame = requestAnimationFrame(spin);
-      };
+    let previousFrame: number | undefined;
+    let animationFrame = requestAnimationFrame(spin);
 
+    function spin(time: number) {
+      const elapsed = Math.min(time - (previousFrame ?? time), 32);
+      previousFrame = time;
+      if (!drag.current) {
+        const state = rotation.current;
+        rotateBy((AUTO_SPIN_SPEED + state.velocity) * elapsed);
+        state.velocity *= Math.exp(-elapsed / INERTIA_DECAY_TIME);
+      }
       animationFrame = requestAnimationFrame(spin);
     }
 
-    return () => cancelAnimationFrame(animationFrame);
-  }, [rotation, rotationSpeed, autoSpin]);
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      rotation.current.velocity = 0;
+    };
+  }, [reducedMotion, rotateBy]);
 
-  const transform = useTransform(rotation, (value) => {
-    return `rotate(${value}deg)`;
-  });
+  function startDrag(event: PointerEvent<HTMLDivElement>) {
+    if (event.button !== 0 || drag.current) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    rotation.current.velocity = 0;
+    drag.current = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      time: event.timeStamp,
+      velocity: 0,
+    };
+  }
 
-  if (isMobile) return null;
+  function moveDrag(event: PointerEvent<HTMLDivElement>) {
+    const sample = drag.current;
+    if (!sample || event.pointerId !== sample.pointerId) return;
+
+    const delta = (event.clientX - sample.x) * DRAG_SENSITIVITY;
+    const elapsed = Math.max(event.timeStamp - sample.time, 1);
+    rotateBy(delta);
+    sample.x = event.clientX;
+    sample.time = event.timeStamp;
+    sample.velocity = delta / elapsed;
+  }
+
+  function endDrag(event: PointerEvent<HTMLDivElement>) {
+    const sample = drag.current;
+    if (!sample || event.pointerId !== sample.pointerId) return;
+
+    if (
+      !reducedMotion &&
+      event.type === "pointerup" &&
+      event.timeStamp - sample.time < 100
+    ) {
+      rotation.current.velocity = sample.velocity;
+    }
+    drag.current = null;
+  }
+
   return (
     <div className="-right-1/4 w-auto relative md:block hidden">
-      <m.div
-        className="relative flex size-60 cursor-grab items-center justify-center active:cursor-grabbing"
-        animate={controls}
-        style={{
-          transformOrigin: "center center",
-          transform,
-          rotate: rotation,
-        }}
-        drag="x"
-        onDrag={onDrag}
-        onDragEnd={onDragEnd}
+      <div
+        ref={wheel}
+        className="relative flex size-60 touch-pan-y select-none cursor-grab items-center justify-center active:cursor-grabbing"
+        onPointerDown={startDrag}
+        onPointerMove={moveDrag}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onLostPointerCapture={endDrag}
       >
         {items.map((item, index) => {
           const rotate = angleIncrement * index;
           const Icon = getIcon(item.toLowerCase());
 
           return (
-            <m.div
+            <div
               key={item}
               className={cn(
                 "absolute tracking-tighter  transition-all text-background flex items-center justify-center flex-col pointer-events-none",
-                item === middleItem && "text-foreground",
+                index === activeIndex && "text-foreground",
               )}
               style={{
                 transform: `rotate(${rotate}deg) translateX(-120px)`,
@@ -187,17 +214,17 @@ function DraggableCurved({
                 fill="currentColor"
                 stroke="none"
               />
-              {item === middleItem ? (
-                <MotionText {...getAnimation("draggableCurved")} key={item}>
+              {index === activeIndex ? (
+                <MotionText {...getBlogPostMotion("draggableCurved")}>
                   {item}
                 </MotionText>
               ) : (
                 <span className="invisible">{item}</span>
               )}
-            </m.div>
+            </div>
           );
         })}
-      </m.div>
+      </div>
     </div>
   );
 }

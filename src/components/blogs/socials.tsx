@@ -1,7 +1,8 @@
 ﻿import { Skeleton } from "@/components/ui/skeleton";
+import { getBlogPostMotion } from "@/constants/blog-post-motion.config";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
-import { MotionImage } from "@/motion/components/motion-image";
+import { MotionImage } from "motion-provider";
 import {
   CheckIcon,
   CopyIcon,
@@ -157,25 +158,14 @@ function SocialsComponent({ className }: { className?: string }) {
       )}
     >
       <MotionImage
-        animation={{
-          mode: [
-            "rotateRoll",
-            "scaleZoomIn",
-            "rotateFlipY",
-            !isMobile ? "opacity" : "flash",
-          ],
-          transition: "cubicElastic",
-          duration: isMobile ? 2 : 1,
-          delay: 0,
-        }}
-        config={{
-          duration: isMobile ? 1.5 : 1.2,
-          img: "/assets/newsletter.svg",
-          delayLogic: isMobile ? "jitter" : "pendulum",
-          fn: !isMobile ? "hover" : undefined,
-          pieces: isMobile ? 49 : 81,
-        }}
-        wrapperClassName="md:h-full md:w-2/5 w-full h-44 overflow-hidden md:rounded-none rounded-xl md:mt-0 mt-12"
+        {...getBlogPostMotion(
+          isMobile ? "shareImageMobile" : "shareImageDesktop",
+        )}
+        wrapperClassName={cn(
+          "md:h-full md:w-2/5 w-full h-44 overflow-hidden md:rounded-none rounded-xl md:mt-0 mt-12",
+          "[&>button]:sr-only [&>button:focus-visible]:not-sr-only",
+          "[&>button:focus-visible]:rounded-full [&>button:focus-visible]:bg-background [&>button:focus-visible]:px-3 [&>button:focus-visible]:py-2",
+        )}
       />
       <div className="md:h-full md:w-3/5 w-full h-3/5 relative bg-transparent text-center items-start md:items-start flex flex-col md:justify-center justify-end md:px-16 md:my-0 gap-4">
         <Badge variant="primary" className="text-xs">

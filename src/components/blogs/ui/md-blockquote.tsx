@@ -1,6 +1,6 @@
-﻿import { getAnimation } from "@/lib/motion/getAnimation";
+﻿import { getBlogPostMotion } from "@/constants/blog-post-motion.config";
 import { cn } from "@/lib/utils";
-import { MotionContainer } from "@/motion/components/motion-container";
+import { MotionContainer } from "motion-provider";
 import { cva } from "class-variance-authority";
 import {
   CheckCheck,
@@ -104,7 +104,7 @@ export const MdBlockquote = (props: BlockquoteProps) => {
       {Icon && <Icon className={iconVariants({ variant })} />}
       {children}
       <MotionContainer
-        {...getAnimation("mdBlockquote")}
+        {...getBlogPostMotion("mdBlockquote")}
         className={cn(motionBlurVariants({ variant }))}
       />
     </blockquote>

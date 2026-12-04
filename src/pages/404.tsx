@@ -1,6 +1,6 @@
 ﻿import { NotFoundCircle } from "@/components/blogs/posts/not-found";
-import { getAnimation } from "@/lib/motion/getAnimation";
-import { MotionText } from "@/motion/components/motion-text";
+import { getNotFoundMotion } from "@/constants/not-found-motion.config";
+import { MotionText } from "motion-provider";
 import Head from "next/head";
 
 export default function NotFound() {
@@ -13,7 +13,7 @@ export default function NotFound() {
         <meta name="og:title" content="404 | Page Not Found" />
       </Head>
       <div className="w-full h-[80vh] items-center flex flex-col justify-center z-50">
-        <MotionText {...getAnimation("notFound")}>- 404 -</MotionText>
+        <MotionText {...getNotFoundMotion("notFound")}>- 404 -</MotionText>
         <p className="text-muted-foreground max-w-md pb-2">
           Oops, looks like this page is not exist.
         </p>

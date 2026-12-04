@@ -1,8 +1,8 @@
 ﻿import { useIsMobile } from "@/hooks/use-mobile";
 import { iconsMap } from "@/lib/getIcon";
-import { getAnimation } from "@/lib/motion/getAnimation";
+import { getHomeMotion } from "@/constants/home-motion.config";
 import { cn } from "@/lib/utils";
-import { MotionContainer } from "@/motion/components/motion-container";
+import { MotionContainer } from "motion-provider";
 import { ArrowUpRightIcon, LibraryBigIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -20,7 +20,7 @@ const {
   elementType,
   animation,
   className: animationClassName,
-} = getAnimation("cta");
+} = getHomeMotion("cta");
 
 export default function Cta({ className }: { className?: string }) {
   const [trigger, setTrigger] = useState<boolean>(false);

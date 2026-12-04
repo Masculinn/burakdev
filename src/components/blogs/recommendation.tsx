@@ -1,7 +1,7 @@
 ﻿import { usePrefersReducedMotion } from "@/hooks/use-reduced-motion";
 import type { BlogType } from "@/interfaces";
-import { getAnimation } from "@/lib/motion/getAnimation";
-import { MotionText } from "@/motion/components/motion-text";
+import { getBlogPostMotion } from "@/constants/blog-post-motion.config";
+import { MotionText } from "motion-provider";
 import { ArrowUpRightIcon } from "lucide-react";
 import Link from "next/link";
 import { LqipImage } from "../lqip-image";
@@ -25,7 +25,7 @@ function Recommendation({
   return (
     <section className="w-full h-auto my-6 md:px-8">
       <MotionText
-        {...getAnimation("recommendation")}
+        {...getBlogPostMotion("recommendation")}
         wrapperClassName="font-bold tracking-tighter max-w-2xl text-shadow-2xs text-4xl md:text-5xl md:pt-12 md:pb-8 pt-6 pb-8 z-10"
       >
         Continue reading.
@@ -33,7 +33,7 @@ function Recommendation({
       <div className="w-full h-max relative scrollbar-custom overflow-x-scroll overflow-y-hidden">
         <div className="flex md:flex-row flex-col gap-4 w-full">
           {filteredBlogs.map((val, idx) => (
-            <BlogCard idx={idx + 1} key={val.id} {...val} />
+            <BlogCard index={idx} key={val.id} {...val} />
           ))}
           <PromoCard blogs={blogs} />
         </div>

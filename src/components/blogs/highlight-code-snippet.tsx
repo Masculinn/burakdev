@@ -1,18 +1,13 @@
-﻿import { getHighlighter } from "@/lib/shiki";
-import { MotionChain } from "@/motion/components/motion-chain";
-import type { MotionChainConfigProps } from "@/motion/types";
+﻿import { getBlogPostMotion } from "@/constants/blog-post-motion.config";
+import { getHighlighter } from "@/lib/shiki";
 import type { ThemedToken } from "@shikijs/core";
+import { MotionChain } from "motion-provider";
 import { type CSSProperties, use } from "react";
 
 interface Props {
   shouldAnimate: boolean;
   code: string;
 }
-
-const ANIMATION_CONFIG = {
-  duration: 0.08,
-  delayLogic: "linear",
-} as const as MotionChainConfigProps;
 
 const INITIAL_FONT_OPTIONS = {
   italic: 1,
@@ -53,21 +48,7 @@ function HighlightCodeSnippet({ shouldAnimate, code }: Props) {
 
   if (shouldAnimate) {
     return (
-      <MotionChain
-        animations={tokens.map(() => ({
-          mode: ["fadeIn", "filterBlurIn"],
-          transition: "gentle",
-          duration: 0.66,
-        }))}
-        controller={{
-          configView: {
-            once: true,
-            amount: 0.25,
-          },
-        }}
-        elementType="div"
-        config={ANIMATION_CONFIG}
-      >
+      <MotionChain {...getBlogPostMotion("codeSnippet")}>
         {tokens.map((line, lineIndex) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: static data
           <div key={lineIndex} className="flex">

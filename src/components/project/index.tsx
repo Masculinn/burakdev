@@ -1,6 +1,6 @@
-﻿import { useIsMobile } from "@/hooks/use-mobile";
-import { getAnimation } from "@/lib/motion/getAnimation";
-import { MotionText } from "@/motion/components/motion-text";
+﻿import { getHomeMotion } from "@/constants/home-motion.config";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { MotionText } from "motion-provider";
 import { useState } from "react";
 import {
   Dialog,
@@ -87,7 +87,7 @@ export function Project(props: ProjectProps) {
 function ProjectTitle({ title }: { title: string }) {
   return (
     <MotionText
-      {...getAnimation("projectTitle")}
+      {...getHomeMotion("projectTitle")}
       wrapperClassName="text-foreground text-3xl"
     >
       {title}

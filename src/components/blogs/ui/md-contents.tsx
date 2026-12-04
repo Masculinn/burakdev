@@ -1,7 +1,8 @@
 ﻿"use client";
 
+import { getBlogPostMotion } from "@/constants/blog-post-motion.config";
 import { cn } from "@/lib/utils";
-import { MotionContainer } from "@/motion/components/motion-container";
+import { MotionContainer } from "motion-provider";
 import Link from "next/link";
 import {
   Children,
@@ -323,15 +324,10 @@ export function MdContents({
 
   const sidebar = (
     <MotionContainer
-      animation={{
-        mode: ["filterBlurIn", "fadeRight"],
-        transition: "overshoot",
-        duration: 0.88,
-      }}
+      {...getBlogPostMotion("tableOfContents")}
       controller={{
         trigger: visible,
       }}
-      elementType="aside"
       key="floating-toc"
       data-md-contents-sidebar=""
       className={cn(

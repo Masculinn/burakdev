@@ -1,6 +1,6 @@
+import { getNotFoundMotion } from "@/constants/not-found-motion.config";
 import { cn } from "@/lib/utils";
-import { MotionChain } from "@/motion/components/motion-chain";
-import type { MotionAnimationProps } from "@/motion/types";
+import { MotionChain } from "motion-provider";
 
 const items = Array.from({ length: 12 }, (_, i) => {
   const size = 16 + i * 36;
@@ -18,13 +18,6 @@ const items = Array.from({ length: 12 }, (_, i) => {
     />
   );
 });
-
-const animations = items.map(() => ({
-  mode: ["rotateIn", "transformMaskGradient", "fadeUp"],
-  transition: "cubicBounce",
-  duration: 2.5,
-  delay: 0,
-})) as MotionAnimationProps[];
 
 export default function NotFound({ className }: { className?: string }) {
   return (
@@ -47,21 +40,7 @@ export default function NotFound({ className }: { className?: string }) {
 
 export function NotFoundCircle({ className }: { className?: string }) {
   return (
-    <MotionChain
-      animations={animations}
-      config={{
-        duration: 0.15,
-        delayLogic: "linear",
-      }}
-      elementType="div"
-      className={className}
-      controller={{
-        configView: {
-          once: false,
-          amount: 0.5,
-        },
-      }}
-    >
+    <MotionChain {...getNotFoundMotion("circles")} className={className}>
       {items}
     </MotionChain>
   );

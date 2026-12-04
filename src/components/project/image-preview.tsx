@@ -1,5 +1,5 @@
-﻿import { getAnimation } from "@/lib/motion/getAnimation";
-import { MotionContainer } from "@/motion/components/motion-container";
+﻿import { getHomeMotion } from "@/constants/home-motion.config";
+import { MotionContainer } from "motion-provider";
 import { getImgAlt } from "@/utils/getImgAlt";
 import { Expand } from "lucide-react";
 import { type FC, useState } from "react";
@@ -34,20 +34,20 @@ export const ImagePreview: FC<ImagePreviewProps> = ({
         controller={{
           trigger: !isHovered,
         }}
-        {...getAnimation("imagePreview")}
+        {...getHomeMotion("imagePreview")}
       >
         <AspectRatio
           ratio={1 / 1}
           className="rounded-md outline-muted outline-1 relative overflow-hidden"
         >
           <MotionContainer
-            {...getAnimation("imagePreviewIconWrapper")}
+            {...getHomeMotion("imagePreviewIconWrapper")}
             controller={{
               trigger: isHovered,
             }}
           >
             <MotionContainer
-              {...getAnimation("imagePreviewIcon")}
+              {...getHomeMotion("imagePreviewIcon")}
               controller={{
                 trigger: isHovered,
               }}

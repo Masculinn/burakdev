@@ -1,7 +1,9 @@
-﻿import CONTEXT from "@/constants/blog.config";
+﻿import { getBlogIndexMotion } from "@/constants/blog-index-motion.config";
+import CONTEXT from "@/constants/blog.config";
 import { useBlogSearch, useBlogSort, useBlogTags } from "@/hooks/use-posts";
 import type { BlogPostSortProps, BlogType } from "@/interfaces";
 import { useDebounce } from "@uidotdev/usehooks";
+import { MotionChain } from "motion-provider";
 import { BlogCard } from "./card";
 import NotFound from "./not-found";
 
@@ -97,15 +99,16 @@ function BlogPosts({ posts }: { posts: BlogType[] }) {
 
   return (
     <section className="w-full h-auto grid md:grid-cols-2 grid-cols-1 md:my-4 my-2 gap-4 relative ">
-      {filteredPosts.map((post, idx) => (
-        <BlogCard
-          isAnimated
-          key={post.id}
-          isRecent={recentIds.has(post.id)}
-          idx={idx + 1}
-          {...post}
-        />
-      ))}
+      <MotionChain {...getBlogIndexMotion("blogCards")}>
+        {filteredPosts.map((post, idx) => (
+          <BlogCard
+            key={post.id}
+            isRecent={recentIds.has(post.id)}
+            index={idx}
+            {...post}
+          />
+        ))}
+      </MotionChain>
     </section>
   );
 }
