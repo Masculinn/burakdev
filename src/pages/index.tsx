@@ -28,15 +28,52 @@ export default function Home() {
       <div>
         <div className="max-w-3xl">
           <p className="text-start leading-relaxed inline text-blog-muted">
-            Hi 👋 I&apos;m a full-stack software engineer with 5+ years of
-            experience based in Warsaw delivering production-grade solutions on
-            the web across fast-paced industries within TDD and agile
-            approaches.
+            Hi 👋 I&apos;m a full-stack software engineer based in Warsaw with
+            5+ years of experience delivering production-grade web solutions
+            across fast-paced industries using TDD and agile methodologies.
+            I&apos;m also the creator of{" "}
+            <Link
+              href="https://motionprovider.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline text-blog-muted font-bold tracking-tighter hover:text-primary transition-colors underline-offset-[3px]"
+            >
+              Motion Provider
+            </Link>
+            , an{" "}
+            <Link
+              href="https://github.com/Motion-Provider"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline text-blog-muted font-semibold tracking-tighter hover:text-primary transition-colors underline-offset-[3px]"
+            >
+              open-source animation library
+            </Link>{" "}
+            for React and the web, powered by the Web Animations API with zero
+            dependencies. You can explore its capabilities through the{" "}
+            <Link
+              href="https://docs.motionprovider.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline text-blog-muted font-semibold tracking-tighter hover:text-primary transition-colors underline-offset-[3px]"
+            >
+              Motion Provider Documentation
+            </Link>{" "}
+            or experiment with animations in real time using{" "}
+            <Link
+              href="https://playground.motionprovider.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline text-blog-muted font-semibold tracking-tighter hover:text-primary transition-colors underline-offset-[3px]"
+            >
+              Motion Playground
+            </Link>
+            .
           </p>
           <p className="text-start leading-relaxed text-blog-muted pt-2">
-            Over the years, I&apos;ve dedicated myself to build clean, reliable
-            codebases and intuitive interfaces that meet project scopes and the
-            goals.
+            Over the years, I&apos;ve dedicated myself to building clean,
+            reliable codebases and intuitive interfaces that align with project
+            requirements and business goals.
           </p>
           <p className="text-start leading-relaxed text-blog-muted pt-2">
             I&apos;ve worked at{" "}
@@ -57,16 +94,8 @@ export default function Home() {
             >
               EDM
             </Link>
-            . Today, I maintain an{" "}
-            <Link
-              href="https://github.com/Motion-Provider"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline text-blog-muted font-bold tracking-tighter hover:text-primary transition-colors underline-offset-[3px]"
-            >
-              open source animation library
-            </Link>{" "}
-            and build an agentic web-scraping pipeline.{" "}
+            . Today, I maintain Motion Provider and build an agentic
+            web-scraping pipeline.{" "}
             <Link
               href="mailto:hello@burakdev.com"
               className="text-primary underline-offset-4 underline hover:text-primary/80 font-semibold tracking-tighter"
