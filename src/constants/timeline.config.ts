@@ -2,6 +2,47 @@
 
 export default [
   {
+    title: "Q4 2026",
+    content: {
+      id: 23,
+      title: "Motion Playground",
+      gitLink: "https://github.com/Motion-Provider/motion-provider",
+      status: "done",
+      desc: "An interactive animation playground built for Motion Provider, enabling developers to visually compose, customize, and preview animations in real time. Experiment with animation presets, transitions, easing curves, and timing configurations, then export production-ready code directly into your project.",
+      techs: [
+        "nextjs",
+        "netlify",
+        "typescript",
+        "react",
+        "javascript",
+        "tailwindcss",
+      ],
+      images: [
+        "/assets/timeline/motion-playground/1.webp",
+        "/assets/timeline/motion-playground/2.webp",
+        "/assets/timeline/motion-playground/3.webp",
+        "/assets/timeline/motion-playground/4.webp",
+      ],
+    },
+  },
+  {
+    title: "Q4 2026",
+    content: {
+      id: 22,
+      status: "done",
+      gitLink: "https://github.com/Motion-Provider/motion-provider",
+      techs: ["typescript", "react", "javascript", "nodejs", "css"],
+      desc: "Open-source, zero-dependency animation library for React and the web, powered by the Web Animations API. Built around a Centralized Animation System (CAS), it enables developers to compose, orchestrate, and control complex animations through a single controller, with a declarative API and end-to-end TypeScript support.",
+      title: "Motion Provider",
+      images: [
+        "/assets/timeline/motion-provider-v2/1.webp",
+        "/assets/timeline/motion-provider-v2/2.webp",
+        "/assets/timeline/motion-provider-v2/3.webp",
+        "/assets/timeline/motion-provider-v2/4.webp",
+      ],
+    },
+  },
+  {
     title: "Q3 2026",
     content: {
       id: 21,
@@ -61,30 +102,6 @@ export default [
         "threejs",
       ],
       title: "Scrapelined",
-    },
-  },
-  {
-    title: "Q4 2025",
-    content: {
-      id: 1,
-      status: "done",
-      desc: "The playground is a full stack web project allowing develeopers to design with pre-defined motions which can be used in their React app components in one click.",
-      techs: [
-        "typescript",
-        "react",
-        "redux",
-        "nextjs",
-        "tailwindcss",
-        "reactquery",
-      ],
-      title: "Motion Playgrounds",
-      images: [
-        "/assets/timeline/motion-playgrounds/1.webp",
-        "/assets/timeline/motion-playgrounds/2.webp",
-        "/assets/timeline/motion-docs/1.webp",
-        "/assets/timeline/motion-docs/2.webp",
-      ],
-      gitLink: "https://github.com/Motion-Provider/motion-provider-playgrounds",
     },
   },
   {
@@ -191,14 +208,12 @@ export default [
     content: {
       id: 7,
       status: "done",
-      title: "Motion Provider",
+      title: "Motion Prov. v1",
       gitLink: "https://github.com/Masculinn/motion-provider",
       techs: ["react", "tailwindcss", "typescript", "nextjs"],
-      desc: "Accelerating the development of react component animations up to 4x with seamless performance and precision, built entirely with typescript for a smooth, type-safe development experience.",
+      desc: "Motion Provider's first and early stages built at the top of motion(framer motion) library with its deps enabling devs to accelerate animating phase up to 3x.",
       images: [
         "/assets/timeline/motion-provider-v1/saas-thumb.gif",
-        "/assets/timeline/motion-provider-v1/crypto-thumb.gif",
-        "/assets/timeline/motion-provider-v1/agency-thumb.gif",
         "/assets/timeline/motion-provider-v1/nft-thumb.gif",
       ],
     },
