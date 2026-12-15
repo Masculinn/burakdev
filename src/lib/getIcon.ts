@@ -13,6 +13,7 @@
   Jquery,
   Json,
   Mdx,
+  MotionProvider,
   Mysql,
   Netlify,
   Nextjs,
@@ -82,6 +83,7 @@ export const iconsMap = {
   axios: Axios,
   astro: Astro,
   mdx: Mdx,
+  motionprovider: MotionProvider,
 } as const satisfies { [key: string]: IconType };
 
 export type IconName = keyof typeof iconsMap;
@@ -89,6 +91,6 @@ export type IconName = keyof typeof iconsMap;
 const fallbackIcon = Box;
 
 export default function getIcon(iconName: string): IconType {
-  const loweredIcon = iconName.toLowerCase();
+  const loweredIcon = iconName.toLowerCase().replace(/[\s-]+/g, "");
   return iconsMap[loweredIcon as IconName] || fallbackIcon;
 }

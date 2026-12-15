@@ -15,6 +15,7 @@ export { default as Jquery } from "./jquery";
 export { default as Json } from "./json";
 export { default as Linkedin } from "./linkedin";
 export { default as Mdx } from "./mdx";
+export { default as MotionProvider } from "./motion-provider";
 export { default as Mysql } from "./mysql";
 export { default as Netlify } from "./netlify";
 export { default as Nextjs } from "./nextjs";
