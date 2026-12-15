@@ -24,6 +24,7 @@ import {
   MdTr,
   MdUl,
 } from "./ui";
+import { MdIframe } from "./ui/md-iframe";
 import MdPre from "./ui/md-pre";
 
 export const MDXComponents = createMDXComponents({
@@ -53,4 +54,5 @@ export const MDXComponents = createMDXComponents({
   Details: (props) => <MdDetails {...props} />,
   Summary: (props) => <MdSummary {...props} />,
   Contents: (props) => <MdContents {...props} />,
+  Iframe: MdIframe,
 });
