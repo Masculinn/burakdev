@@ -1,5 +1,6 @@
-import { ArrowUpRightIcon } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Github } from "@/components/icons/svg-icons";
+import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState } from "react";
 
 type Props = {
   src?: string;
@@ -23,10 +24,7 @@ function website(value: unknown) {
   }
 }
 
-const demoOrigin = website(
-  process.env.NEXT_PUBLIC_DEMO_ORIGIN?.trim() ||
-    "https://justcodebase.netlify.app",
-)?.origin;
+const demoOrigin = website(process.env.NEXT_PUBLIC_DEMO_ORIGIN?.trim())?.origin;
 
 function dimension(value: unknown, min: number, max: number, fallback: number) {
   const size = Number(value);
@@ -51,14 +49,14 @@ export function MdIframe({ src, title, width, height }: Props) {
     >
       <figcaption className="flex items-center bg-muted/40 px-3 py-2 text-sm">
         <a
-          className="inline-flex min-w-0 items-center gap-1 text-muted-foreground hover:text-foreground"
-          href={url.href}
+          className="inline-flex min-w-0 justify-between w-full items-center gap-2 text-muted-foreground hover:text-foreground"
+          href={`https://github.com/Masculinn/justcodesessions/tree/main/src/app${url.pathname}/page.tsx`}
           aria-label={`Open ${description} in a new tab`}
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span className="truncate">{label || url.host}</span>
-          <ArrowUpRightIcon className="size-4 shrink-0" aria-hidden="true" />
+          <span className="truncate">{label || "Open via GitHub"}</span>
+          <Github className="size-4 shrink-0" aria-hidden="true" />
         </a>
       </figcaption>
       {url.origin === demoOrigin && (
@@ -96,6 +94,7 @@ function DemoFrame({
       setPhase("manual");
       return;
     }
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.intersectionRatio > 0)) {
@@ -103,16 +102,13 @@ function DemoFrame({
           setPhase("loading");
         }
       },
-      // Edge contact alone should not start a request.
       { threshold: Number.EPSILON },
     );
     observer.observe(target);
     return () => observer.disconnect();
   }, []);
 
-  // Attach at mount, before even a cached demo can post its ready event.
-  // A retry replaces the iframe and cleans up the previous attempt.
-  const watchDemo = useCallback((frame: HTMLIFrameElement | null) => {
+  const watchDemo = (frame: HTMLIFrameElement | null) => {
     if (!frame) return;
     const timeout = window.setTimeout(() => setPhase("timeout"), 20_000);
     function cleanup() {
@@ -131,10 +127,22 @@ function DemoFrame({
     }
     window.addEventListener("message", onMessage);
     return cleanup;
-  }, []);
+  };
 
   const ready = phase === "ready";
   const loading = phase === "loading";
+  function pulse(step: number, className: string) {
+    return {
+      className: cn(
+        "rounded-full",
+        className,
+        loading &&
+          "relative motion-safe:before:absolute motion-safe:before:inset-0 motion-safe:before:rounded-full motion-safe:before:bg-primary motion-safe:before:opacity-0 motion-safe:before:animate-demo-pulse motion-safe:before:[animation-delay:inherit]",
+      ),
+      style: loading ? { animationDelay: `${step * 90}ms` } : undefined,
+    };
+  }
+
   return (
     <div
       ref={slot}
@@ -160,21 +168,31 @@ function DemoFrame({
         />
       )}
       {(phase === "waiting" || loading) && (
-        <div className="absolute inset-0 grid place-items-center bg-muted/40">
+        <div className="absolute inset-0 grid place-items-center">
           {loading && <span className="sr-only">Loading {title}</span>}
           <div
             aria-hidden="true"
-            className={`grid w-3/5 max-w-64 gap-4 rounded-2xl border border-border bg-background p-4 shadow-sm ${loading ? "motion-safe:animate-pulse" : ""}`}
+            className="grid w-3/5 max-w-64 gap-4 overflow-hidden rounded-2xl border border-border bg-background p-4 shadow-sm"
           >
             <div className="flex items-center justify-between">
-              <div className="h-3 w-1/2 rounded-full bg-foreground/10" />
-              <div className="h-5 w-1/4 rounded-full bg-foreground/10" />
+              <div {...pulse(0, "h-3 w-1/2 bg-foreground/10")} />
+              <div {...pulse(1, "h-5 w-1/4 bg-foreground/10")} />
             </div>
-            <div className="h-3 rounded-full bg-foreground/5">
-              <div className="size-3 rounded-full bg-foreground/15" />
+            <div {...pulse(2, "h-3 bg-foreground/5")}>
+              <div {...pulse(3, "size-3 bg-foreground/15")} />
             </div>
-            <div className="h-3 rounded-full bg-foreground/5">
-              <div className="ml-[60%] size-3 rounded-full bg-primary/60" />
+            <div {...pulse(4, "h-3 bg-foreground/5")}>
+              <div {...pulse(5, "ml-[60%] size-3 bg-primary/60")} />
+            </div>
+            <div className="flex items-center justify-between">
+              <div {...pulse(6, "h-5 w-1/4 bg-foreground/10")} />
+              <div {...pulse(7, "h-3 w-1/2 bg-foreground/10")} />
+            </div>
+            <div {...pulse(8, "h-3 bg-foreground/5")}>
+              <div {...pulse(9, "ml-[60%] size-3 bg-primary/60")} />
+            </div>
+            <div {...pulse(10, "h-3 bg-foreground/5")}>
+              <div {...pulse(11, "size-3 bg-foreground/15")} />
             </div>
           </div>
         </div>
