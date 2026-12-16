@@ -39,8 +39,15 @@ Run `node --import tsx --test scripts/iframe.test.mjs` to check the static marku
 
 ### Latest Articles
 
+- [Creating Animations Faster Than AI Precisely Demonstrated](https://burakdev.com/blogs/creating-animations-faster-than-ai-precisely-demonstrated)
+- [Is Your Lazy Loader Preserving Proper SSR?](https://burakdev.com/blogs/is-your-lazy-loader-preserving-proper-ssr)
+- [Live Next.js Bundle Analysis: Measuring the Impact of Replacing a Syntax Highlighting Library](https://burakdev.com/blogs/live-next-js-bundle-analysis-measuring-the-impact-of-replacing-a-syntax-highlighting-library)
+- [An Undecided User Might Be Killing Your Server All Along](https://burakdev.com/blogs/an-undecided-user-might-be-killing-your-server-all-along)
+- [Preventing The React Context From Turning Into Pyramids with Typesafe Composer](https://burakdev.com/blogs/preventing-the-react-context-from-turning-into-pyramids-with-typesafe-composer)
+- [The Complete Guide to Higher-Order Components in Next.js React With Typescript](https://burakdev.com/blogs/the-complete-guide-to-higher-order-components-in-next-js-react-with-typescript)
+- [I have built an ultimate blogging workspace and open sourced it](https://burakdev.com/blogs/i-have-built-an-ultimate-blogging-workspace-and-open-sourced-it)
+- [TypeScript Discriminated Unions and Generics: Complete Guide with Examples](https://burakdev.com/blogs/typescript-discriminated-unions-and-generics-complete-guide-with-examples)
 - [Is React(tanstack) Query Too Biased? Deep dive: Real Life Data Fetching Practices — Chapter 1](https://burakdev.com/blogs/is-react-tanstack-query-too-biased-deep-dive-real-life-data-fetching-practices-chapter-1)
-- [TypeScript Discriminated Unions and Generics: Complete Guide with Examples](https://burakdev.com/blogs/blogs/typescript-discriminated-unions-and-generics-complete-guide-with-examples)
 
 ### License
 
